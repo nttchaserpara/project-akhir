@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cassava Classification</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        .home {
+            /* Ganti 'background.jpg' dengan nama file gambar background Anda */
+            background-image: url("{{ url_for('static', filename='gambar/background.jpg') }}");
+            
+            /* Agar gambar memenuhi layar & responsif */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            width: 100%;
+            height: 46vh; /* Agar tinggi memenuhi satu layar penuh */
+            display: flex;
+            align-items: center; /* Teks jadi di tengah vertikal */
+        }
+    </style>
+</head>
+<body>
+
+<section class="home">
+    <div class="home-content">
+        <h2>Cassava Classification</h2>
+        <p>Aplikasi ini membantu mengidentifikasi jenis penyakit pada daun singkong secara cepat dan akurat menggunakan Machine Learning.</p>
+    </div>
+</section>
+
+<section class="upload" id="upload-section">
+    <h2>WELCOME TO CASSAVA CLASSIFICATION</h2>
+
+    <div class="upload-container">
+        <img src="{{ url_for('static', filename='gambar/cassava_1.jpg') }}" class="upload-img">
+
+        <div class="upload-text">
+            <p>Unggah gambar daun singkong Anda dan biarkan sistem mendeteksi apakah tanaman dalam keadaan sehat atau terkena penyakit.</p>
+
+            <input type="file" id="image-input" accept="image/*" hidden>
+            <button class="btn" onclick="document.getElementById('image-input').click()">Upload Image</button>
+        </div>
+
+        <img src="{{ url_for('static', filename='gambar/cassava_2.jpg') }}" class="upload-img">
+    </div>
+</section>
+
+<section class="results" id="results-section" style="display:none;">
+    <div class="results-card">
+        <img id="result-img" src="">
+        <div class="result-text">
+            <h4 id="result-title">Cassava Health</h4>
+            <p id="result-desc"></p>
+            <p id="result-info">
+                Tanaman singkong merupakan salah satu komoditas pangan penting di berbagai negara. 
+                Kesehatan tanaman sangat berpengaruh pada produktivitas dan kualitas hasil panen. 
+                Dengan memahami gejala penyakit sejak dini, petani dapat melakukan tindakan 
+                yang tepat agar penyebaran penyakit dapat dicegah.
+            </p>
+        </div>
+    </div>
+</section>
+
+<script>
+document.getElementById("image-input").addEventListener("change", function() {
+    const file = this.files[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    // Tampilkan loading (opsional, tapi bagus untuk UX)
+    document.getElementById("result-desc").innerText = "Menganalisis gambar...";
+    document.getElementById("results-section").style.display = "block";
+
+    fetch("/predict", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.error) {
+            alert(data.error);
+            return;
+        }
+
+        // Update UI dengan hasil dari Flask
+        document.getElementById("result-img").src = data.image_url; // Pastikan path dari backend benar
+        document.getElementById("result-title").innerText = `${data.prediction} (${data.confidence})`;
+        document.getElementById("result-desc").innerText = data.description;
+
+        // Scroll otomatis ke hasil
+        document.getElementById("results-section").scrollIntoView({ behavior: "smooth" });
+    })
+    .catch(err => {
+        alert("Server error. Pastikan Flask berjalan.");
+        console.error(err);
+    });
+});
+</script>
+
+</body>
+</html>

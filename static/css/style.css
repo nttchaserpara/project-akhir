@@ -1,0 +1,196 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #f2f2f2;
+    color: #333;
+}
+
+h1, h2, h3, h4 {
+    font-family: "Montserrat", sans-serif;
+}
+
+body, p, button {
+    font-family: "Poppins", sans-serif;
+}
+
+p {
+    line-height: 1.6;
+}
+
+
+.btn {
+    padding: 12px 26px;
+    background: #365e32;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s ease;
+}
+
+.btn:hover {
+    background: #2c4d29;
+}
+
+
+.home {
+    height: 48vh;
+    background: url("gambar/background.jpg") center/cover no-repeat;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.home::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.home-content {
+    position: relative;
+    max-width: 700px;
+    padding: 40px;
+    color: white;
+    background: rgba(54, 94, 50, 0.35);
+    backdrop-filter: blur(8px);
+    border-radius: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.home h2 {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.home p {
+    font-size: 16px;
+}
+
+
+.upload {
+    background: white;
+    padding: 30px 20px;
+}
+
+.upload h2 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 35px;
+}
+
+.upload-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.upload-container img {
+    width: 30%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.upload-text {
+    width: 40%;
+    text-align: center;
+}
+
+.upload-text p {
+    margin-bottom: 18px;
+    font-size: 15px;
+}
+
+
+.results {
+    padding: 50px 20px;
+}
+
+.results-card {
+    max-width: 900px;
+    margin: auto;
+    background: #e2e4d9;
+    border-radius: 18px;
+    display: flex;
+    gap: 24px;
+    padding: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.results-card img {
+    width: 40%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.result-text {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.result-text h4 {
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: #365e32;
+}
+
+
+#result-desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 12px;
+}
+
+#result-info {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #555;
+    border-left: 4px solid #365e32;
+    padding-left: 12px;
+}
+
+@media (max-width: 768px) {
+
+    .home h2 {
+        font-size: 30px;
+    }
+
+    .upload-container,
+    .results-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .upload-container img,
+    .results-card img {
+        width: 100%;
+        height: 220px;
+    }
+
+    .upload-text,
+    .result-text {
+        width: 100%;
+    }
+
+    #result-info {
+        border-left: none;
+        border-top: 3px solid #365e32;
+        padding-left: 0;
+        padding-top: 10px;
+        margin-top: 12px;
+    }
+}
